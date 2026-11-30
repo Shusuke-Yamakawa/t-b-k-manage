@@ -78,7 +78,7 @@ export const EntryDetail: FC<Props> = ({
   );
 
   return (
-    <Flex direction="column" gap="md" m="lg">
+    <Flex direction="column" gap="md" m="lg" maw={720}>
       <Title order={3}>
         {`${data.month}/${data.day} ${data.from_time}-${data.to_time}@${data.court.slice(0, -2)} ${
           sameScheduleCourts.length
