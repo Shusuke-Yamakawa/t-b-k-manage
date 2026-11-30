@@ -56,7 +56,7 @@ export const EntryList: FC<Props> = ({ data }) => {
     );
   });
   return (
-    <Flex direction="column" gap="md" m="lg">
+    <Flex direction="column" gap="md" m="lg" maw={720}>
       <Title order={3}>参加状況</Title>
       <Table>
         <Table.Thead>
