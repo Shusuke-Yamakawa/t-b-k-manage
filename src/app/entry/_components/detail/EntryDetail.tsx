@@ -8,10 +8,6 @@ import type {
   PossibilityDisplay,
 } from "@/src/app/court/_types/court.type";
 import { convertPossibilityToDisplay } from "@/src/app/court/_utils/court.util";
-import {
-  CommentForm,
-  Comments,
-} from "@/src/app/entry/_components/detail/Comment";
 import { Guest } from "@/src/app/entry/_components/detail/Guest";
 import { Reception } from "@/src/app/entry/_components/detail/Reception";
 import { Flex, LoadingOverlay, Stack, Table, Text, Title } from "@mantine/core";
@@ -23,7 +19,6 @@ type Props = {
   sameScheduleCourts: EntryDataWithCard[];
   adminFlg: boolean;
   guestAdd: (fd: { guestName: string; courtId: number }) => Promise<void>;
-  commentAdd: (fd: { comment: string; courtId: number }) => Promise<void>;
   receptionNotify: (fd: {
     reception: string;
     courtId: number;
@@ -44,7 +39,6 @@ export const EntryDetail: FC<Props> = ({
   sameScheduleCourts,
   adminFlg,
   guestAdd,
-  commentAdd,
   receptionNotify,
 }) => {
   const displayPossibilities = [
@@ -120,13 +114,6 @@ export const EntryDetail: FC<Props> = ({
         </Table.Thead>
         <Table.Tbody>{rows}</Table.Tbody>
       </Table>
-      <Comments data={data} />
-      <CommentForm
-        courtId={data.id}
-        commentAdd={commentAdd}
-        open={open}
-        close={close}
-      />
       {adminFlg && (
         <Reception
           courtId={data.id}

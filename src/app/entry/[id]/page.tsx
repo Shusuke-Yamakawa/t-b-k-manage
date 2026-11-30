@@ -1,5 +1,4 @@
 import { Navbar } from "@/src/app/_layouts";
-import { checkEntryExists, updateEntryComment } from "@/src/app/_lib/db/entry";
 import {
   findGetCourtById,
   findGetCourtSameSchedule,
@@ -52,24 +51,6 @@ const receptionNotify = async (formData: {
   await notifyLineMessage(msg);
 };
 
-const commentAdd = async (formData: { comment: string; courtId: number }) => {
-  "use server";
-
-  const { comment, courtId } = formData;
-  const session = await getServerSession(authOptions);
-  const isExists = await checkEntryExists({
-    card_id: session.user.card_id,
-    court_id: courtId,
-  });
-  if (!isExists) return;
-  await updateEntryComment({
-    comment,
-    card_id: session.user.card_id,
-    court_id: courtId,
-  });
-  revalidatePath("/entry/[id]", "page");
-};
-
 const guestAdd = async (formData: { guestName: string; courtId: number }) => {
   "use server";
 
@@ -114,7 +95,6 @@ const EntryDetailPage = async ({ params }: { params: { id: string } }) => {
         sameScheduleCourts={sameScheduleCourts}
         adminFlg={session.user.admin_flg}
         guestAdd={guestAdd}
-        commentAdd={commentAdd}
         receptionNotify={receptionNotify}
       />
     </Flex>
