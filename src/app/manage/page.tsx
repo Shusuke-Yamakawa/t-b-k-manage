@@ -1,8 +1,7 @@
-import { Navbar } from "@/src/app/_layouts";
+import { PageWithMenu } from "@/src/app/_layouts";
 import { findGetCourtOverCurrentCourt } from "@/src/app/_lib/db/getCourt";
 import { authOptions } from "@/src/app/_lib/next-auth/authOptions";
 import { ManageCourtList } from "@/src/app/manage/_components/ManageCourtList";
-import { Flex } from "@mantine/core";
 import { getServerSession } from "next-auth";
 
 export const dynamic = "force-dynamic";
@@ -18,10 +17,9 @@ const ManageCourtPage = async () => {
     );
   }
   return (
-    <Flex direction="row" gap="md">
-      <Navbar />
+    <PageWithMenu>
       <ManageCourtList data={getCourtList} />
-    </Flex>
+    </PageWithMenu>
   );
 };
 

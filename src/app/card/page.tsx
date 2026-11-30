@@ -1,8 +1,7 @@
-import { Navbar } from "@/src/app/_layouts";
+import { PageWithMenu } from "@/src/app/_layouts";
 import { findCardAll } from "@/src/app/_lib/db/card";
 import { authOptions } from "@/src/app/_lib/next-auth/authOptions";
 import { CardList } from "@/src/app/card/_components/CardList";
-import { Flex } from "@mantine/core";
 import { getServerSession } from "next-auth";
 
 export const dynamic = "force-dynamic";
@@ -18,9 +17,8 @@ export default async function CardPage() {
     );
   }
   return (
-    <Flex direction="row" gap="md">
-      <Navbar />
+    <PageWithMenu>
       <CardList data={card} />
-    </Flex>
+    </PageWithMenu>
   );
 }
