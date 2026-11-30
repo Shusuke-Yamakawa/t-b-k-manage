@@ -1,5 +1,5 @@
 .navbar {
-  width: rem(90px);
+  width: rem(128px);
   padding: var(--mantine-spacing-md);
   display: flex;
   flex-direction: column;
@@ -14,8 +14,10 @@
 }
 
 .link {
-  width: rem(60px);
+  width: rem(96px);
   height: rem(50px);
+  font-size: rem(14px);
+  white-space: nowrap;
   border-radius: var(--mantine-radius-md);
   display: flex;
   align-items: center;
@@ -33,5 +35,32 @@
       background-color: var(--mantine-color-white);
       color: var(--mantine-color-blue-6);
     }
+  }
+}
+
+@media (max-width: 47.99em) {
+  .mobileBar {
+    width: 100%;
+    min-height: 0;
+    flex-direction: row;
+    align-items: center;
+    padding: var(--mantine-spacing-xs);
+  }
+
+  .mobileBarMain {
+    display: flex;
+    flex: 1;
+    flex-direction: row;
+    margin-top: 0;
+    gap: rem(4px);
+    min-width: 0;
+  }
+
+  .mobileBarLink {
+    width: auto;
+    flex: 1 1 auto;
+    height: rem(44px);
+    font-size: rem(12px);
+    padding-inline: rem(2px);
   }
 }

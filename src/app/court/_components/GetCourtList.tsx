@@ -14,6 +14,7 @@ import {
   Select,
   Table,
   Text,
+  Title,
   UnstyledButton,
 } from "@mantine/core";
 import { useForm } from "@mantine/form";
@@ -103,6 +104,7 @@ export const GetCourtList: FC<Props> = ({ data, entry, loginCardId }) => {
       })}
     >
       <Flex direction="column" gap="md" m="lg">
+        <Title order={3}>参加可否を登録</Title>
         <Button type="submit" variant="light">
           エントリー
         </Button>

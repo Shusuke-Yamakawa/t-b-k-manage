@@ -1,4 +1,4 @@
-import { Navbar } from "@/src/app/_layouts";
+import { PageWithMenu } from "@/src/app/_layouts";
 import {
   findGetCourtById,
   findGetCourtSameSchedule,
@@ -11,7 +11,6 @@ import type {
   EntryDataWithCardAll,
 } from "@/src/app/court/_types/court.type";
 import { EntryDetail } from "@/src/app/entry/_components/detail/EntryDetail";
-import { Flex } from "@mantine/core";
 import { getServerSession } from "next-auth";
 import { revalidatePath } from "next/cache";
 
@@ -88,8 +87,7 @@ const EntryDetailPage = async ({ params }: { params: { id: string } }) => {
   const sameScheduleCourts = await getSameScheduleCourts(getCourt);
 
   return (
-    <Flex direction="row" gap="md">
-      <Navbar />
+    <PageWithMenu>
       <EntryDetail
         data={getCourt}
         sameScheduleCourts={sameScheduleCourts}
@@ -97,7 +95,7 @@ const EntryDetailPage = async ({ params }: { params: { id: string } }) => {
         guestAdd={guestAdd}
         receptionNotify={receptionNotify}
       />
-    </Flex>
+    </PageWithMenu>
   );
 };
 

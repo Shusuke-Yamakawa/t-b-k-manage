@@ -1,7 +1,7 @@
 "use client";
 
 import type { EntryData } from "@/src/app/court/_types/court.type";
-import { Flex, Table } from "@mantine/core";
+import { Flex, Table, Title } from "@mantine/core";
 import Link from "next/link";
 import type { FC } from "react";
 
@@ -57,6 +57,7 @@ export const EntryList: FC<Props> = ({ data }) => {
   });
   return (
     <Flex direction="column" gap="md" m="lg">
+      <Title order={3}>参加状況</Title>
       <Table>
         <Table.Thead>
           <Table.Tr>

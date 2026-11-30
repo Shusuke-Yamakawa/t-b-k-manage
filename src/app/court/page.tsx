@@ -1,11 +1,10 @@
-import { Navbar } from "@/src/app/_layouts";
+import { PageWithMenu } from "@/src/app/_layouts";
 import { createEntry, updateEntryPossibility } from "@/src/app/_lib/db/entry";
 import { findGetCourtOverCurrentCourt } from "@/src/app/_lib/db/getCourt";
 import { authOptions } from "@/src/app/_lib/next-auth/authOptions";
 import { GetCourtList } from "@/src/app/court/_components/GetCourtList";
 import type { EntryData, EntryForm } from "@/src/app/court/_types/court.type";
 /* eslint-disable no-restricted-syntax */
-import { Flex } from "@mantine/core";
 import { getServerSession } from "next-auth";
 import { revalidatePath } from "next/cache";
 
@@ -63,14 +62,13 @@ const CourtPage = async () => {
     );
   }
   return (
-    <Flex direction="row" gap="md">
-      <Navbar />
+    <PageWithMenu>
       <GetCourtList
         data={getCourtList as EntryData[]}
         entry={entry}
         loginCardId={session.user.card_id}
       />
-    </Flex>
+    </PageWithMenu>
   );
 };
 
